@@ -1,6 +1,6 @@
 Ashrith Amberker
 
-I am Senior global financial markets risk assessment and strategic capital allocation specialist ,
+Trader,Investor 
 
 Hobby:- Exploring new places, #Hodophile!
 
