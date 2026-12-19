@@ -129,5 +129,8 @@ render();
 </body>
 </html>
 const WHATSAPP_NUMBER = "919113560724";
-const WHATSAPP_NUMBER = "919113560724";
+if (!/^91\d{10}$/.test(WHATSAPP_NUMBER)) {
+  alert("Please configure your WhatsApp business number first.");
+  return;
+}
 
