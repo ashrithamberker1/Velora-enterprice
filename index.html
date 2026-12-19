@@ -129,8 +129,32 @@ render();
 </body>
 </html>
 const WHATSAPP_NUMBER = "919113560724";
-if (!/^91\d{10}$/.test(WHATSAPP_NUMBER)) {
-  alert("Please configure your WhatsApp business number first.");
-  return;
+const WHATSAPP_NUMBER = "919113568724";
+
+function checkout() {
+    if (!cart.length) {
+        alert("Please add products first.");
+        return;
+    }
+
+    if (!/^91\d{10}$/.test(WHATSAPP_NUMBER)) {
+        alert("Please configure your WhatsApp business number first.");
+        return;
+    }
+
+    let message = "Hello! I want to place an order:\n\n";
+
+    cart.forEach(p => {
+        message += `${p.name || "Product"} x ${p.qty} - ₹${p.price * p.qty}\n`;
+    });
+
+    let total = cart.reduce((sum, p) => sum + p.price * p.qty, 0);
+
+    message += `\nTotal: ₹${total}`;
+
+    let url = "https://wa.me/" + WHATSAPP_NUMBER +
+              "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
 }
 
