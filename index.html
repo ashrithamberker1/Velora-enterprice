@@ -154,6 +154,28 @@ function checkout() {
 
     let url = "https://wa.me/" + WHATSAPP_NUMBER +
               "?text=" + encodeURIComponent(message);
+const WHATSAPP_NUMBER = "919113568724";
+
+function checkout() {
+    if (!cart.length) {
+        alert("Please add products first.");
+        return;
+    }
+
+    let message = "Hello, I want to order:\n";
+
+    cart.forEach(p => {
+        message += `${p.name} x ${p.qty}\n`;
+    });
+
+    let total = cart.reduce((s, p) => s + p.price * p.qty, 0);
+
+    message += "\nTotal: ₹" + total;
+
+    window.location.href =
+        "https://wa.me/" + WHATSAPP_NUMBER +
+        "?text=" + encodeURIComponent(message);
+}
 
     window.open(url, "_blank");
 }
